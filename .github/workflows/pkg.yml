@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o Super_Rodrijo_PS3.zip
+      - run: sed -i 's/rsxInit(&ctx,0x10000,32<<20,host);/ctx=rsxInit(0x10000,32<<20,host);/' source/main.c
       - run: docker run --rm -v "$PWD:/src" -w /src flipacholas/ps3devextra:latest make
       - uses: actions/upload-artifact@v4
         with:
