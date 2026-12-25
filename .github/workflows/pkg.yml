@@ -1,0 +1,13 @@
+name: PKG
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o Super_Rodrijo_PS3.zip
+      - run: docker run --rm -v "$PWD:/src" -w /src flipacholas/ps3devextra:latest make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SuperRodrijoPKG
+          path: rodrijo.pkg
