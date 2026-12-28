@@ -5,9 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "$(ls -S *.zip | head -1)"
+      - run: unzip -o Rodrijo_NUEVO.zip
       - run: docker run --rm -v "$PWD:/src" -w /src flipacholas/ps3devextra:latest make
       - uses: actions/upload-artifact@v4
         with:
-          name: SuperRodrijoPKG
+          name: PKG-NUEVO
           path: rodrijo.pkg
